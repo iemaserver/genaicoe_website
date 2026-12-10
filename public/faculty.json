@@ -1,0 +1,68 @@
+[
+    {
+        "name": "Dr. Amit Kumar Das",
+        "designation": "Dean, Industry Consultancy, IEM & Professor, Dept of CSE & CSE(AI), IEM Kolkata",
+        "img": "https://ik.imagekit.io/sf3za7oku/akds.jpg?updatedAt=1748866610646",
+        "linkedin" : "https://www.linkedin.com/in/dr-amit-kumar-das/"
+    },
+    {
+        "name": "Dr. Moutushi Biswas Singh",
+        "designation": "Professor & HoD, Dept of IT and CSE, IEM Kolkata",
+        "img": "https://ik.imagekit.io/sf3za7oku/msb.jpg?updatedAt=1748866612057",
+        "linkedin" : "https://www.linkedin.com/in/dr-moutushi-singh-bb295b6a/"
+    },
+    {
+        "name": "Dr. Darothi Sarkar",
+        "designation": "Professor, Dept of CSE & CSE (AI), IEM Kolkata",
+        "img": "https://ik.imagekit.io/sf3za7oku/ds.jpg?updatedAt=1749705419717",
+        "linkedin" : "https://www.linkedin.com/in/darothi-sarkar-9a994453/"
+    },
+    {
+        "name": "Dr. Anupam Mondal",
+        "designation": "Associate Professor, Dept of CSE & CSE (AI), IEM Kolkata",
+        "img": "https://ik.imagekit.io/sf3za7oku/apm.jpg?updatedAt=1749705413729",
+        "linkedin" : "https://www.linkedin.com/in/anupam-mondal-ph-d-8a7a1a39/"
+    },
+    {
+        "name": "Dr. Sainik Kumar Mahata",
+        "designation": "Associate Professor, Dept of CSE & CSE (AI), IEM Kolkata",
+        "img": "https://ik.imagekit.io/sf3za7oku/sm.jpg?updatedAt=1749705431900",
+        "linkedin" : "https://www.linkedin.com/in/mahatasainikk/"
+    },
+    {
+        "name": "Prof. Saikat Dutt",
+        "designation": "Professor of Practice, Dept of CSE & CSE(AI), IEM Kolkata",
+        "img": "https://ik.imagekit.io/sf3za7oku/sd.jpg?updatedAt=1750357781671",
+        "linkedin" : "https://www.linkedin.com/in/saikat-dutt-pmp-pmi-acp-csm-94a6a62/"
+    },
+    {
+        "name": "Prof. Ankita Sen",
+        "designation": "Asst. Professor, Dept of CSE & CSE (AI), IEM Kolkata",
+        "img": "https://ik.imagekit.io/sf3za7oku/as.jpg?updatedAt=1749705450977",
+        "linkedin" : "https://www.linkedin.com/in/ankita-sen-7ba995146/"
+    },
+    {
+        "name": "Dr. Soma Das",
+        "designation": "Associate Professor, Dept of CSE & CSE (AI), IEM Kolkata",
+        "img": "https://ik.imagekit.io/sf3za7oku/Soma-Das-19.jpg?updatedAt=1750357974207",
+        "linkedin" : "https://www.linkedin.com/in/dr-soma-das-4732a237/"
+    },
+    {
+        "name": "Dr. Suvojit Acharjee",
+        "designation": "Associate Professor, Dept of CSE & CSE (AI), IEM Kolkata",
+        "img": "https://ik.imagekit.io/sf3za7oku/sa.jpg?updatedAt=1749705463708",
+        "linkedin" : "https://www.linkedin.com/in/suvojit-acharjee/"
+    },
+    {
+        "name": "Dr. Monalisa Dey",
+        "designation": "Asst. Professor, Dept of CSE & CSE (AI), IEM Kolkata",
+        "img": "https://ik.imagekit.io/sf3za7oku/md.jpg?updatedAt=1748866589036",
+        "linkedin" : "https://www.linkedin.com/in/dr-monalisa-dey-9365a5130/"
+    },
+    {
+        "name": "Prof. Bavrabi Ghosh",
+        "designation": "Asst. Professor, Dept of CSE & CSE (AI), IEM Kolkata",
+        "img": "https://ik.imagekit.io/sf3za7oku/bg.jpg?updatedAt=1748866588579",
+        "linkedin" : "https://www.linkedin.com/in/bavrabi-ghosh-71a402a1/"
+    }
+]

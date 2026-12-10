@@ -1,0 +1,78 @@
+name: Deploy Next.js App
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Build Project
+        env:
+          NEXT_PUBLIC_MONGODB_URI: ${{ secrets.NEXT_PUBLIC_MONGODB_URI }}
+          NEXT_PUBLIC_BASE_URL: ${{ secrets.NEXT_PUBLIC_BASE_URL }}
+        run: npm run build
+
+      - name: Sync and Configure
+        run: |
+          # 1. Prepare Directory
+          sudo mkdir -p /var/www/html/genai-coe
+
+          # 2. Sync files to VM (excluding environment files)
+          sudo rsync -avz --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.env*' \
+            . /var/www/html/genai-coe/
+
+          # 3. Setup Nginx Proxy
+          sudo tee /etc/nginx/sites-available/genai-coe <<EOF
+          server {
+              listen 80;
+              server_name _;
+              location / {
+                  proxy_pass http://localhost:3000;
+                  proxy_http_version 1.1;
+                  proxy_set_header Upgrade \$http_upgrade;
+                  proxy_set_header Connection 'upgrade';
+                  proxy_set_header Host \$host;
+                  proxy_cache_bypass \$http_upgrade;
+              }
+          }
+          EOF
+
+          sudo ln -sf /etc/nginx/sites-available/genai-coe /etc/nginx/sites-enabled/
+          sudo rm -f /etc/nginx/sites-enabled/default
+          sudo nginx -t && sudo systemctl reload nginx
+
+      - name: PM2 Deployment
+        run: |
+          # 4. Critical: Ensure PM2_HOME is set to your manual login user's path
+          export PM2_HOME=/home/ubuntu/.pm2
+          cd /var/www/html/genai-coe
+
+          # 5. Check if process exists: If yes, restart. If no, start fresh.
+          # This prevents the "Process not found" error you received
+          if pm2 describe genai-app > /dev/null 2>&1; then
+            echo "App exists. Restarting..."
+            pm2 restart genai-app
+          else
+            echo "App not found. Starting fresh..."
+            pm2 start npm --name "genai-app" -- start
+          fi
+
+          # 6. Persistence: Freeze the list and setup startup script
+          pm2 save
+          
+          # This command only needs to run if not already set, but safe to include
+          # It generates the script to restart PM2 on server boot
+          pm2 startup | tail -n 1 | bash

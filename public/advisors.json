@@ -1,0 +1,80 @@
+[
+    {
+        "name": "Abhijit Pal",
+        "designation": "Executive Director, Alphaxine",
+        "img": "https://ik.imagekit.io/sf3za7oku/abhijit%20pal.jpeg?updatedAt=1748089082556",
+        "linkedin" : "https://www.linkedin.com/in/abhijit-pal-0721593/"
+    },
+    {
+        "name": "Ambarish Ganguly",
+        "designation": "Data and Analytics Practice Lead - TCS Utilities",
+        "img": "https://ik.imagekit.io/sf3za7oku/ambarish%20ganguly.png?updatedAt=1748089082835",
+        "linkedin" : "https://www.linkedin.com/in/ambarish-ganguly/"
+    },
+    {
+        "name": "Dr. Indranil Mitra",
+        "designation": "Partner- Data and Analytics, Pricewaterhouse Coppers",
+        "img": "https://ik.imagekit.io/sf3za7oku/indranil%20mitra.jpeg?updatedAt=1748089082385",
+        "linkedin" : "https://www.linkedin.com/in/indranil-mitra/"
+    },
+    {
+        "name": "Mrityunjoy Panday",
+        "designation": "Principal Scientist - AI, Cognizant Technology Solutions",
+        "img": "https://ik.imagekit.io/sf3za7oku/mrityunjoy%20pandey.jpg?updatedAt=1749705191743",
+        "linkedin" : "https://www.linkedin.com/in/mrityunjoy/"
+    },
+    {
+        "name": "Mrityunjoy Sen",
+        "designation": "Director, Digital Engineering, LTIMindtree",
+        "img": "https://ik.imagekit.io/sf3za7oku/mrityunjoy%20sen.jpg?updatedAt=1749705184280",
+        "linkedin" : "https://www.linkedin.com/in/mrityunjoy-sen-458a2032/"
+    },
+    {
+        "name": "Prabuddha Samaddar",
+        "designation": "Program Manager, Data & Analytics, Tech Mahindra",
+        "img": "https://ik.imagekit.io/sf3za7oku/psamaddar.jpg?updatedAt=1749705236059",
+        "linkedin" : "https://www.linkedin.com/in/prabuddha-samaddar-csm%C2%AE-azure-certified-mdm-gcp-snowflake-denodo-7428a715/"
+    },
+    {
+        "name": "Raja Roy",
+        "designation": "CTO, HumanizeTech",
+        "img": "https://ik.imagekit.io/sf3za7oku/raja%20roy.jpg?updatedAt=1749705145420",
+        "linkedin" : "https://www.linkedin.com/in/raja-roy-97508b4/"
+    },
+    {
+        "name": "Rangin Lahiri",
+        "designation": "CEO, Bair.ai",
+        "img": "https://ik.imagekit.io/sf3za7oku/rangin%20lahiri.png?updatedAt=1749705163263",
+        "linkedin" : "https://www.linkedin.com/in/ronnlahiri/"
+    },
+    {
+        "name": "Sanjay Guhathakurta",
+        "designation": "Executive Partner, IBM",
+        "img": "https://ik.imagekit.io/sf3za7oku/sanjay%20guha.jpeg?updatedAt=1748089082565",
+        "linkedin" : "https://www.linkedin.com/in/sanjay-guhathakurta/"
+    },
+    {
+        "name": "Dr. Saptarsi Goswami",
+        "designation": "GenAI specialist, University of Calcutta",
+        "img": "https://ik.imagekit.io/sf3za7oku/saptarshi%20goswami.jpg?updatedAt=1749705200758",
+        "linkedin" : "https://www.linkedin.com/in/saptarsi-goswami-phd-93073661/"
+    },
+    {
+        "name": "Shirsendu Sengupta",
+        "designation": "Global Head, Digital Process Automation, Maantic INC",
+        "img": "https://ik.imagekit.io/sf3za7oku/shirsendu%20sengupta.jpeg?updatedAt=1748089082388",
+        "linkedin" : "https://www.linkedin.com/in/shirsendu-sengupta-a6b3032/"
+    },
+    {
+        "name": "Dr. Souvik Barat",
+        "designation": "Senior Scientist, TCS Research Lab",
+        "img": "https://ik.imagekit.io/sf3za7oku/sbharat.png?updatedAt=1749705230248",
+        "linkedin" : "https://www.linkedin.com/in/souvikbarat/"
+    },
+    {
+        "name": "Suman Kumar Saha",
+        "designation": "Associate Director, Data & AI, Cognizant Technology Solutions",
+        "img": "https://ik.imagekit.io/sf3za7oku/suman%20saha.jpg?updatedAt=1749705218438",
+        "linkedin" : "https://www.linkedin.com/in/sumankumarsaha/"
+    }
+]
