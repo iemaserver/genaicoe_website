@@ -1,8 +1,10 @@
-name: Deploy Next.js App
+name: Deploy to Self-Hosted Runner
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+
   workflow_dispatch:
 
 jobs:
@@ -10,69 +12,100 @@ jobs:
     runs-on: self-hosted
 
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
+      # ── 0. Detect runner user and set deploy dir ─────────────────────────────
+      - name: Set deploy directory
+        run: |
+          echo "DEPLOY_DIR=$HOME/SumanIedc" >> $GITHUB_ENV
+          echo "Runner user : $(whoami)"
+          echo "Runner home : $HOME"
 
-      - name: Install Dependencies
-        run: npm install
+      # ── 1. Ensure Node.js 22+ is installed ──────────────────────────────────
+      - name: Ensure Node.js 22+ is installed
+        run: |
+          REQUIRED=22
+          install_node() {
+            curl -fsSL https://deb.nodesource.com/setup_${REQUIRED}.x | sudo -E bash -
+            sudo apt-get install -y nodejs
+          }
+          if ! command -v node &>/dev/null; then
+            echo "Node.js not found — installing..."
+            install_node
+          else
+            MAJOR=$(node -e "process.stdout.write(String(process.versions.node.split('.')[0]))")
+            if [ "$MAJOR" -lt "$REQUIRED" ]; then
+              echo "Node $MAJOR too old — upgrading to $REQUIRED..."
+              install_node
+            fi
+          fi
+          echo "Node : $(node --version)"
+          echo "npm  : $(npm --version)"
 
-      - name: Build Project
+      # ── 2. Ensure PM2 is installed globally ─────────────────────────────────
+      - name: Ensure PM2 is installed
+        run: |
+          if ! command -v pm2 &>/dev/null; then
+            echo "Installing PM2..."
+            sudo npm install -g pm2
+          fi
+          echo "PM2 : $(pm2 --version)"
+
+      # ── 3. Stop and delete old PM2 process ──────────────────────────────────
+      - name: Stop old PM2 process
+        run: pm2 delete SumanIedc 2>/dev/null || echo "No existing PM2 process to remove."
+
+      # ── 4. Wipe old deployment directory ────────────────────────────────────
+      - name: Delete old deployment directory
+        run: |
+          rm -rf "$DEPLOY_DIR"
+          mkdir -p "$DEPLOY_DIR"
+          echo "Fresh directory ready: $DEPLOY_DIR"
+
+      # ── 5. Clone repository ─────────────────────────────────────────────────
+      - name: Clone repository
+        run: |
+          git clone --depth 1 --branch main \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" \
+            "$DEPLOY_DIR"
+
+      # ── 6. Write .env from GitHub Secrets ───────────────────────────────────
+      - name: Create .env file
+        working-directory: ${{ env.DEPLOY_DIR }}
         env:
           NEXT_PUBLIC_MONGODB_URI: ${{ secrets.NEXT_PUBLIC_MONGODB_URI }}
           NEXT_PUBLIC_BASE_URL: ${{ secrets.NEXT_PUBLIC_BASE_URL }}
-        run: npm run build
-
-      - name: Sync and Configure
         run: |
-          # 1. Prepare Directory
-          sudo mkdir -p /var/www/html/genai-coe
-
-          # 2. Sync files to VM (excluding environment files)
-          sudo rsync -avz --delete \
-            --exclude='.git/' \
-            --exclude='.github/' \
-            --exclude='.env*' \
-            . /var/www/html/genai-coe/
-
-          # 3. Setup Nginx Proxy
-          sudo tee /etc/nginx/sites-available/genai-coe <<EOF
-          server {
-              listen 80;
-              server_name _;
-              location / {
-                  proxy_pass http://localhost:3000;
-                  proxy_http_version 1.1;
-                  proxy_set_header Upgrade \$http_upgrade;
-                  proxy_set_header Connection 'upgrade';
-                  proxy_set_header Host \$host;
-                  proxy_cache_bypass \$http_upgrade;
-              }
-          }
+          cat > .env << EOF
+          NEXT_PUBLIC_MONGODB_URI=${NEXT_PUBLIC_MONGODB_URI}
+          NEXT_PUBLIC_BASE_URL=${NEXT_PUBLIC_BASE_URL}
           EOF
+          echo "Keys written:"
+          grep -o '^[^=]*' .env
 
-          sudo ln -sf /etc/nginx/sites-available/genai-coe /etc/nginx/sites-enabled/
-          sudo rm -f /etc/nginx/sites-enabled/default
-          sudo nginx -t && sudo systemctl reload nginx
+      # ── 7. Install dependencies ──────────────────────────────────────────────
+      - name: Install dependencies
+        working-directory: ${{ env.DEPLOY_DIR }}
+        run: >-
+          npm ci --legacy-peer-deps --fetch-retries=5 --fetch-retry-mintimeout=20000
+          --fetch-retry-maxtimeout=120000
 
-      - name: PM2 Deployment
+      # ── 8. Build ─────────────────────────────────────────────────────────────
+      - name: Build
+        working-directory: ${{ env.DEPLOY_DIR }}
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+          NODE_OPTIONS: --max-old-space-size=4096
         run: |
-          # 4. Critical: Ensure PM2_HOME is set to your manual login user's path
-          export PM2_HOME=/home/ubuntu/.pm2
-          cd /var/www/html/genai-coe
+          echo "Starting production build..."
+          node --version
+          npm --version
+          npm run build
+          echo "Build completed successfully."
 
-          # 5. Check if process exists: If yes, restart. If no, start fresh.
-          # This prevents the "Process not found" error you received
-          if pm2 describe genai-app > /dev/null 2>&1; then
-            echo "App exists. Restarting..."
-            pm2 restart genai-app
-          else
-            echo "App not found. Starting fresh..."
-            pm2 start npm --name "genai-app" -- start
-          fi
-
-          # 6. Persistence: Freeze the list and setup startup script
+      # ── 9. Start with PM2 on port 8000 ───────────────────────────────────────
+      - name: Start with PM2
+        working-directory: ${{ env.DEPLOY_DIR }}
+        run: |
+          pm2 start npm --name "GenaiApp" -- start -- -p 8000
           pm2 save
-          
-          # This command only needs to run if not already set, but safe to include
-          # It generates the script to restart PM2 on server boot
-          pm2 startup | tail -n 1 | bash
+          echo "--- PM2 status ---"
+          pm2 list
